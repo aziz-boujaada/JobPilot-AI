@@ -215,6 +215,31 @@ Personal photos are excluded from Git tracking.
 4. Select the credential in the Groq Chat Model node.
 5. Select a compatible model supporting tool calling.
 
+
+
+## Google Integration Setup
+
+Google OAuth2 configuration is required to enable
+Gmail delivery and Google Sheets tracking.
+
+A complete step-by-step guide is available:
+
+[Google OAuth2 Setup Guide](docs/GOOGLE_OAUTH_SETUP.md)
+
+The guide covers:
+
+- Google Cloud project creation
+- Gmail, Google Sheets and Google Drive APIs
+- OAuth consent screen
+- Test users
+- Client ID and Client Secret
+- OAuth redirect URI
+- Gmail configuration
+- Google Sheets configuration
+- End-to-end testing
+- Common authentication errors
+- Security best practices
+
 ### Gmail
 
 1. Create a Google Cloud project.
