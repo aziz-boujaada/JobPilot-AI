@@ -1,0 +1,99 @@
+{
+  "candidate": {
+    "personal_info": {
+      "full_name": "Youssef Amrani",
+      "professional_title": "Developpeur Full Stack Junior",
+      "email": "youssef.amrani@example.com",
+      "phone": "",
+      "linkedin": "",
+      "github": "",
+      "location": "Casablanca, Maroc"
+    },
+    "preferences": {
+      "language": "fr",
+      "experience_level": "Junior",
+      "include_photo": false,
+      "mention_projects_in_email": false,
+      "require_human_approval": true,
+      "follow_up_days": 7,
+      "max_summary_length": 420
+    },
+    "professional_summary": "Developpeur Full Stack Junior passionne par le developpement web, avec des competences en Node.js, React et conception d'API REST.",
+    "skills": {
+      "Langages": [
+        "JavaScript",
+        "TypeScript",
+        "Python",
+        "SQL"
+      ],
+      "Backend": [
+        "Node.js",
+        "Express.js",
+        "NestJS",
+        "API REST",
+        "JWT"
+      ],
+      "Frontend": [
+        "React",
+        "Next.js",
+        "HTML5",
+        "CSS3",
+        "Tailwind CSS"
+      ],
+      "Bases de donnees": [
+        "PostgreSQL",
+        "MongoDB",
+        "Redis"
+      ],
+      "Outils & CI/CD": [
+        "Git",
+        "GitHub",
+        "Docker",
+        "GitHub Actions",
+        "Postman",
+        "VS Code"
+      ]
+    },
+    "experiences": [
+      {
+        "company": "Example Digital",
+        "position": "Stagiaire Developpeur Full Stack",
+        "location": "Casablanca",
+        "start_date": "03/2026",
+        "end_date": "07/2026",
+        "missions": [
+          "Developpement d'applications web avec React et Node.js.",
+          "Conception et integration d'API REST.",
+          "Gestion des bases de donnees PostgreSQL.",
+          "Participation aux tests et au deploiement des applications."
+        ],
+        "technologies": [
+          "Node.js",
+          "Express.js",
+          "React",
+          "PostgreSQL",
+          "Docker"
+        ]
+      }
+    ],
+    "projects": [
+      {
+        "name": "TaskFlow",
+        "title": "Application de gestion de projets",
+        "type": "Academique",
+        "description": "Application collaborative permettant la gestion des projets, des taches, des equipes et des notifications.",
+        "technologies": [
+          "NestJS",
+          "React",
+          "TypeScript",
+          "PostgreSQL",
+          "Docker"
+        ]
+      },
+      {
+        "name": "ShopConnect",
+        "title": "Plateforme E-commerce",
+        "type": "Personnel",
+
+
+

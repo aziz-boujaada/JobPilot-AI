@@ -1,0 +1,41 @@
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Personal photos
+assets/*
+!assets/.gitkeep
+
+# Generated documents
+output/*
+!output/.gitkeep
+
+# Personal candidate configuration
+config/candidate.json
+
+# n8n local data
+n8n_data/
+.n8n/
+
+# Credentials
+credentials/
+secrets/
+*.pem
+*.key
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# IDE
+.idea/
+.vscode/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log

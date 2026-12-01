@@ -1,0 +1,63 @@
+
+services:
+  n8n:
+    image: docker.n8n.io/n8nio/n8n:${N8N_VERSION:-latest}
+    container_name: jobpilot_n8n
+    restart: unless-stopped
+
+    ports:
+      - "${N8N_BIND_ADDRESS:-127.0.0.1}:${N8N_PORT:-5678}:5678"
+
+    environment:
+      TZ: ${TZ:-UTC}
+      GENERIC_TIMEZONE: ${GENERIC_TIMEZONE:-UTC}
+      N8N_HOST: ${N8N_HOST:-localhost}
+      N8N_PORT: 5678
+      N8N_PROTOCOL: ${N8N_PROTOCOL:-http}
+      N8N_ENFORCE_SETTINGS_FILE_PERMISSIONS: "true"
+
+    volumes:
+      - n8n_data:/home/node/.n8n
+
+    depends_on:
+      - latex-compiler
+
+    networks:
+      - jobpilot-network
+
+  latex-compiler:
+    build:
+      context: ./latex-compiler
+      dockerfile: Dockerfile
+
+    container_name: jobpilot_latex
+    restart: unless-stopped
+
+    volumes:
+      - ./assets:/assets:ro
+
+    read_only: true
+
+    tmpfs:
+      - /tmp:size=${LATEX_TMPFS_SIZE:-128m}
+
+    cap_drop:
+      - ALL
+
+    security_opt:
+      - no-new-privileges:true
+
+    mem_limit: ${LATEX_MEMORY_LIMIT:-512m}
+    cpus: ${LATEX_CPU_LIMIT:-1.0}
+    pids_limit: ${LATEX_PIDS_LIMIT:-64}
+
+    networks:
+      - jobpilot-network
+
+volumes:
+  n8n_data:
+
+networks:
+  jobpilot-network:
+    driver: bridge
+
