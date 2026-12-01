@@ -94,6 +94,454 @@
       "webhookId": "17b507cd-7ea8-4542-822a-7af9bde9c45c"
     },
     {
-
-
-
+      "parameters": {
+        "method": "POST",
+        "url": "http://latex-compiler:5000/compile",
+        "sendBody": true,
+        "contentType": "multipart-form-data",
+        "bodyParameters": {
+          "parameters": [
+            {
+              "parameterType": "formBinaryData",
+              "name": "file",
+              "inputDataFieldName": "tex"
+            },
+            {
+              "name": "filename",
+              "value": "={{ $json.pdf_filename }}"
+            }
+          ]
+        },
+        "options": {
+          "response": {
+            "response": {
+              "responseFormat": "file",
+              "outputPropertyName": "pdf"
+            }
+          }
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        1024,
+        0
+      ],
+      "id": "92e108e6-c0cb-4cb0-9756-4fb47540646f",
+      "name": "HTTP Request"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "",
+          "mode": "list"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "",
+          "mode": "list"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Entreprise": "={{ $('Generate CV').item.json.company }}",
+            "Poste": "={{ $('Generate CV').item.json.job_title }}",
+            "Email": "={{ $('Generate CV').item.json.recruiter_email }}",
+            "Matching": "={{ $('Generate CV').item.json.matching_score }}",
+            "Date envoi": "={{ $now.toFormat('yyyy-MM-dd HH:mm:ss') }}",
+            "Statut": "={{ $json.labelIds?.includes('SENT') ? 'Envoye' : 'A verifier' }}",
+            "Message ID": "={{ $json.id }}",
+            "Thread ID": "={{ $json.threadId }}",
+            "Date relance": "={{ $now.plus({ days: $('Generate CV').item.json.follow_up_days }).toISODate() }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Entreprise",
+              "displayName": "Entreprise",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Poste",
+              "displayName": "Poste",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Email",
+              "displayName": "Email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Matching",
+              "displayName": "Matching",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Date envoi",
+              "displayName": "Date envoi",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Statut",
+              "displayName": "Statut",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Message ID",
+              "displayName": "Message ID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Thread ID",
+              "displayName": "Thread ID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Date relance",
+              "displayName": "Date relance",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        2080,
+        0
+      ],
+      "id": "2224b154-dd89-4b7f-859f-83cb1ac50baf",
+      "name": "Append row in sheet"
+    },
+    {
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "{\n  \"candidate\": {\n    \"personal_info\": {\n      \"full_name\": \"Youssef Amrani\",\n      \"professional_title\": \"Developpeur Full Stack Junior\",\n      \"email\": \"youssef.amrani@example.com\",\n      \"phone\": \"\",\n      \"linkedin\": \"\",\n      \"github\": \"\",\n      \"location\": \"Casablanca, Maroc\"\n    },\n    \"preferences\": {\n      \"language\": \"fr\",\n      \"experience_level\": \"Junior\",\n      \"include_photo\": false,\n      \"mention_projects_in_email\": false,\n      \"require_human_approval\": true,\n      \"follow_up_days\": 7,\n      \"max_summary_length\": 420\n    },\n    \"professional_summary\": \"Developpeur Full Stack Junior passionne par le developpement web, avec des competences en Node.js, React et conception d'API REST.\",\n    \"skills\": {\n      \"Langages\": [\n        \"JavaScript\",\n        \"TypeScript\",\n        \"Python\",\n        \"SQL\"\n      ],\n      \"Backend\": [\n        \"Node.js\",\n        \"Express.js\",\n        \"NestJS\",\n        \"API REST\",\n        \"JWT\"\n      ],\n      \"Frontend\": [\n        \"React\",\n        \"Next.js\",\n        \"HTML5\",\n        \"CSS3\",\n        \"Tailwind CSS\"\n      ],\n      \"Bases de donnees\": [\n        \"PostgreSQL\",\n        \"MongoDB\",\n        \"Redis\"\n      ],\n      \"Outils & CI/CD\": [\n        \"Git\",\n        \"GitHub\",\n        \"Docker\",\n        \"GitHub Actions\",\n        \"Postman\",\n        \"VS Code\"\n      ]\n    },\n    \"experiences\": [\n      {\n        \"company\": \"Example Digital\",\n        \"position\": \"Stagiaire Developpeur Full Stack\",\n        \"location\": \"Casablanca\",\n        \"start_date\": \"03/2026\",\n        \"end_date\": \"07/2026\",\n        \"missions\": [\n          \"Developpement d'applications web avec React et Node.js.\",\n          \"Conception et integration d'API REST.\",\n          \"Gestion des bases de donnees PostgreSQL.\",\n          \"Participation aux tests et au deploiement des applications.\"\n        ],\n        \"technologies\": [\n          \"Node.js\",\n          \"Express.js\",\n          \"React\",\n          \"PostgreSQL\",\n          \"Docker\"\n        ]\n      }\n    ],\n    \"projects\": [\n      {\n        \"name\": \"TaskFlow\",\n        \"title\": \"Application de gestion de projets\",\n        \"type\": \"Academique\",\n        \"description\": \"Application collaborative permettant la gestion des projets, des taches, des equipes et des notifications.\",\n        \"technologies\": [\n          \"NestJS\",\n          \"React\",\n          \"TypeScript\",\n          \"PostgreSQL\",\n          \"Docker\"\n        ]\n      },\n      {\n        \"name\": \"ShopConnect\",\n        \"title\": \"Plateforme E-commerce\",\n        \"type\": \"Personnel\",\n        \"description\": \"Plateforme de commerce electronique avec gestion des produits, commandes, utilisateurs et paiements.\",\n        \"technologies\": [\n          \"Next.js\",\n          \"Node.js\",\n          \"MongoDB\",\n          \"Tailwind CSS\"\n        ]\n      },\n      {\n        \"name\": \"DataInsight\",\n        \"title\": \"Dashboard analytique\",\n        \"type\": \"Academique\",\n        \"description\": \"Tableau de bord interactif permettant la visualisation et l'analyse des donnees commerciales.\",\n        \"technologies\": [\n          \"Python\",\n          \"React\",\n          \"PostgreSQL\",\n          \"API REST\"\n        ]\n      }\n    ],\n    \"education\": [\n      {\n        \"institution\": \"Example Institute\",\n        \"degree\": \"Licence en Genie Informatique\",\n        \"specialization\": \"Developpement logiciel\",\n        \"location\": \"Casablanca\",\n        \"start_date\": \"2023\",\n        \"end_date\": \"2026\"\n      },\n      {\n        \"institution\": \"Example High School\",\n        \"degree\": \"Baccalaureat Sciences Mathematiques\",\n        \"specialization\": \"\",\n        \"location\": \"Casablanca\",\n        \"start_date\": \"2022\",\n        \"end_date\": \"2023\"\n      }\n    ],\n    \"certifications\": [\n      {\n        \"name\": \"JavaScript Algorithms and Data Structures\",\n        \"issuer\": \"freeCodeCamp\",\n        \"date\": \"2025\"\n      },\n      {\n        \"name\": \"Responsive Web Design\",\n        \"issuer\": \"freeCodeCamp\",\n        \"date\": \"2024\"\n      }\n    ],\n    \"languages\": [\n      {\n        \"name\": \"Arabe\",\n        \"level\": \"Maternelle\"\n      },\n      {\n        \"name\": \"Francais\",\n        \"level\": \"Avance\"\n      },\n      {\n        \"name\": \"Anglais\",\n        \"level\": \"Intermediaire\"\n      }\n    ]\n  }\n}",
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        224,
+        0
+      ],
+      "id": "435849b7-2c3e-40c9-98a8-5f5c21428677",
+      "name": "Candidate Configuration"
+    },
+    {
+      "parameters": {
+        "operation": "sendAndWait",
+        "message": "=\n# Candidature prete pour validation\n\n**Candidat :** {{ $('Generate CV').item.json.candidate_name }}\n\n**Entreprise :** {{ $('Generate CV').item.json.company }}\n\n**Poste :** {{ $('Generate CV').item.json.job_title }}\n\n**Matching :** {{ $('Generate CV').item.json.matching_score }}%\n\n**Destinataire :** {{ $('Generate CV').item.json.recruiter_email || 'Adresse invalide ou absente' }}\n\n**CV genere :** {{ $('Generate CV').item.json.pdf_filename }}\n\n---\n\n## Competences correspondantes\n\n{{ $('Generate CV').item.json.matching_skills.join(', ') }}\n\n## Competences manquantes\n\n{{ $('Generate CV').item.json.missing_skills.join(', ') || 'Aucune' }}\n\n## Avertissements\n\n{{ $('Generate CV').item.json.warnings.join('\\n') || 'Aucun' }}\n\n---\n\n## Objet de l'email\n\n{{ $('Generate CV').item.json.email.subject }}\n\n## Contenu de l'email\n\n{{ $('Generate CV').item.json.email.body }}\n\n---\n\nSouhaitez-vous confirmer l'envoi de cette candidature ?\n",
+        "responseType": "approval",
+        "approvalOptions": {
+          "values": {
+            "approvalType": "double",
+            "approveLabel": "Envoyer la candidature",
+            "disapproveLabel": "Annuler"
+          }
+        },
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chat",
+      "typeVersion": 1.3,
+      "position": [
+        1248,
+        0
+      ],
+      "id": "4a9c0344-d513-4488-ae93-5ebe94facaa0",
+      "name": "Human Approval",
+      "webhookId": "655f013b-92b2-47f8-906a-134d13b128ad"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "712c67b1-a3b9-4822-b398-8c4d58f776cb",
+              "leftValue": "={{ $json.data?.approved === true }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            },
+            {
+              "id": "86c58f5f-33da-4b42-9d48-2111cf08ce13",
+              "leftValue": "={{ $('Generate CV').item.json.email_valid === true }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        1472,
+        0
+      ],
+      "id": "5d921491-f42b-486d-9539-a050de0d64da",
+      "name": "If"
+    },
+    {
+      "parameters": {
+        "jsCode": "\nconst application = $('Generate CV').first().json;\nconst pdf = $('HTTP Request').first().binary?.pdf;\nconst approval = $('Human Approval').first().json.data;\n\n// Verification de la validation humaine\nif (approval?.approved !== true) {\n  throw new Error(\"Candidature non approuvee\");\n}\n\n// Verification de l'adresse recruteur\nif (application.email_valid !== true) {\n  throw new Error(\"Adresse email invalide\");\n}\n\n// Verification du PDF\nif (!pdf) {\n  throw new Error(\"Fichier PDF introuvable\");\n}\n\nreturn [\n  {\n    json: {\n      ...application,\n      approved: true,\n      approved_at: approval.respondedAt,\n      can_send: true,\n      requires_review: false\n    },\n    binary: {\n      pdf: pdf\n    },\n    pairedItem: {\n      item: 0\n    }\n  }\n];\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1696,
+        0
+      ],
+      "id": "7435a0e3-9ddb-49de-84a7-2968c6b5f630",
+      "name": "Restore PDF"
+    },
+    {
+      "parameters": {
+        "jsCode": "\n// ========================================\n// JOBPILOT AI - CV GENERATOR V3\n// Generic & Reusable Version\n// ========================================\n\n// ========================================\n// 1. TEMPLATE LATEX\n// ========================================\n\nconst template = String.raw`\n\\documentclass[10pt,a4paper]{article}\n\n\\usepackage[utf8]{inputenc}\n\\usepackage[T1]{fontenc}\n\\usepackage[french]{babel}\n\\usepackage{lmodern}\n\\usepackage{xcolor}\n\\usepackage{enumitem}\n\\usepackage{graphicx}\n\\usepackage{microtype}\n\\usepackage[hidelinks]{hyperref}\n\n\\usepackage[\n    top=0.7cm,\n    bottom=0.7cm,\n    left=1.1cm,\n    right=1.1cm\n]{geometry}\n\n\\definecolor{accent}{HTML}{1F4E79}\n\\definecolor{muted}{HTML}{555555}\n\n\\pagestyle{empty}\n\\raggedbottom\n\n\\setlength{\\parindent}{0pt}\n\\setlength{\\parskip}{0pt}\n\\setlength{\\tabcolsep}{0pt}\n\\setlength{\\emergencystretch}{2em}\n\n% SECTIONS\n\n\\renewcommand{\\section}[1]{%\n    \\par\\vspace{4pt}%\n    {\\normalsize\\bfseries\\color{accent}\n    \\MakeUppercase{#1}}\\par\n    \\vspace{-3pt}%\n    {\\color{accent}\\rule{\\linewidth}{0.5pt}}\\par\n    \\vspace{1pt}%\n}\n\n% LISTES\n\n\\setlist[itemize]{\n    leftmargin=1.2em,\n    itemsep=0pt,\n    topsep=1pt,\n    parsep=0pt,\n    partopsep=0pt\n}\n\n% COMMANDES\n\n\\newcommand{\\entry}[3]{%\n    \\textbf{#1}%\n    \\hfill%\n    {\\small\\color{muted}#2}\\\\[-1pt]\n    {\\small\\itshape\\color{muted}#3}%\n    \\par\\vspace{1pt}\n}\n\n\\newcommand{\\stack}[1]{%\n    {\\small\\textbf{Stack :} #1}\n}\n\n\\newcommand{\\project}[3]{%\n    \\textbf{#1}\\\\[-1pt]\n    #2\\\\[-1pt]\n    \\stack{#3}\\par\\vspace{2pt}\n}\n\n\\newcommand{\\separator}{%\n    \\enspace\\textperiodcentered{}\\enspace\n}\n\n\\begin{document}\n\n\\small\n\\linespread{0.94}\\selectfont\n\n% HEADER\n\n@@HEADER@@\n\n% RESUME PROFESSIONNEL\n\n@@SUMMARY_SECTION@@\n\n% COMPETENCES TECHNIQUES\n\n@@SKILLS_SECTION@@\n\n% EXPERIENCE PROFESSIONNELLE\n\n@@EXPERIENCE_SECTION@@\n\n% PROJETS REALISES\n\n@@PROJECTS_SECTION@@\n\n% FORMATION\n\n@@EDUCATION_SECTION@@\n\n% CERTIFICATIONS\n\n@@CERTIFICATIONS_SECTION@@\n\n% LANGUES\n\n@@LANGUAGES_SECTION@@\n\n\\end{document}\n`;\n\n// ========================================\n// 2. UTILITAIRES\n// ========================================\n\nfunction toArray(value) {\n  return Array.isArray(value) ? value : [];\n}\n\nfunction stringArray(value) {\n  return toArray(value).filter(\n    item => typeof item === \"string\"\n  );\n}\n\nfunction clean(value) {\n  return String(value ?? \"\")\n    .replace(/\\s+/g, \" \")\n    .trim();\n}\n\nfunction normalize(value) {\n  return clean(value)\n    .toLowerCase()\n    .normalize(\"NFD\")\n    .replace(/[\\u0300-\\u036f]/g, \"\")\n    .replace(/[^a-z0-9+#.]/g, \"\")\n    .replace(/^apirest$/, \"restapi\");\n}\n\n// Protection LaTeX\n\nfunction escapeLatex(value) {\n\n  const characters = {\n    \"\\\\\": \"\\\\textbackslash{}\",\n    \"{\": \"\\\\{\",\n    \"}\": \"\\\\}\",\n    \"$\": \"\\\\$\",\n    \"&\": \"\\\\&\",\n    \"#\": \"\\\\#\",\n    \"_\": \"\\\\_\",\n    \"%\": \"\\\\%\",\n    \"~\": \"\\\\textasciitilde{}\",\n    \"^\": \"\\\\textasciicircum{}\",\n    \"<\": \"\\\\textless{}\",\n    \">\": \"\\\\textgreater{}\",\n    \"|\": \"\\\\textbar{}\"\n  };\n\n  return String(value ?? \"\")\n    .normalize(\"NFC\")\n    .replace(/[‘’]/g, \"'\")\n    .replace(/[“”]/g, '\"')\n    .replace(/[–—]/g, \"-\")\n    .replace(/\\u202F|\\u00A0/g, \" \")\n    .replace(/[\\\\{}$&#_%~^<>|]/g,\n      char => characters[char]\n    )\n    .replace(/\\s+/g, \" \")\n    .trim();\n}\n\nfunction limitText(value, maxLength) {\n\n  const text = clean(value);\n\n  if (text.length <= maxLength) {\n    return text;\n  }\n\n  const shortened = text.slice(0, maxLength);\n\n  const lastSentence = shortened.lastIndexOf(\".\");\n\n  if (lastSentence > maxLength * 0.6) {\n    return shortened.slice(0, lastSentence + 1);\n  }\n\n  const lastSpace = shortened.lastIndexOf(\" \");\n\n  return shortened\n    .slice(0, lastSpace > 0 ? lastSpace : maxLength)\n    .replace(/[,;:\\-]+$/, \"\")\n    .trim() + \"...\";\n}\n\nfunction safeFilename(value) {\n\n  return clean(value)\n    .normalize(\"NFD\")\n    .replace(/[\\u0300-\\u036f]/g, \"\")\n    .replace(/[^a-zA-Z0-9_-]+/g, \"_\")\n    .replace(/^_+|_+$/g, \"\")\n    .slice(0, 60);\n}\n\nfunction joinText(values, separator = \", \") {\n\n  return values\n    .map(clean)\n    .filter(Boolean)\n    .map(escapeLatex)\n    .join(separator);\n}\n\nfunction section(title, content) {\n\n  if (!clean(content)) {\n    return \"\";\n  }\n\n  return (\n    \"\\\\section{\" +\n    escapeLatex(title) +\n    \"}\\n\\n\" +\n    content\n  );\n}\n\n// ========================================\n// 3. EXTRACTION JSON AI AGENT\n// ========================================\n\nfunction extractAgentData(input) {\n\n  let data = input;\n\n  for (let i = 0; i < 10; i++) {\n\n    if (typeof data === \"string\") {\n\n      data = JSON.parse(\n        data\n          .replace(/^```json\\s*/i, \"\")\n          .replace(/^```\\s*/, \"\")\n          .replace(/```\\s*$/, \"\")\n          .trim()\n      );\n\n      continue;\n    }\n\n    if (Array.isArray(data)) {\n      data = data[0];\n      continue;\n    }\n\n    if (data && typeof data === \"object\") {\n\n      if (data.cv) {\n        return data;\n      }\n\n      if (data.output !== undefined) {\n        data = data.output;\n        continue;\n      }\n\n      if (data.response !== undefined) {\n        data = data.response;\n        continue;\n      }\n\n    }\n\n    break;\n  }\n\n  throw new Error(\n    \"Impossible de trouver le JSON de candidature\"\n  );\n}\n\n// ========================================\n// 4. VALIDATION DES EMAILS\n// ========================================\n\nfunction isValidEmail(email) {\n\n  const value = clean(email).toLowerCase();\n\n  return /^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(value);\n}\n\nfunction isValidRecruiterEmail(email) {\n\n  const value = clean(email).toLowerCase();\n\n  if (!isValidEmail(value)) {\n    return false;\n  }\n\n  const domain = value.split(\"@\")[1];\n\n  const blockedDomains = [\n    \"example.com\",\n    \"example.org\",\n    \"example.net\",\n    \"localhost\",\n    \"test.com\"\n  ];\n\n  const blocked = blockedDomains.some(\n    item =>\n      domain === item ||\n      domain.endsWith(\".\" + item)\n  );\n\n  const blockedSuffixes = [\n    \".test\",\n    \".invalid\",\n    \".example\",\n    \".localhost\"\n  ];\n\n  return (\n    !blocked &&\n    !blockedSuffixes.some(\n      suffix => domain.endsWith(suffix)\n    )\n  );\n}\n\n// ========================================\n// 5. LIENS CONTACTS\n// ========================================\n\nfunction safeUrl(value) {\n\n  const url = clean(value);\n\n  // Autoriser uniquement les liens HTTP(S)\n  // sans caracteres pouvant injecter du LaTeX.\n\n  if (\n    !/^https?:\\/\\/[A-Za-z0-9.-]+(?::\\d+)?(?:\\/[A-Za-z0-9_./~%-]*)?$/.test(url)\n  ) {\n    return \"\";\n  }\n\n  return url\n    .replace(/%/g, \"\\\\%\")\n    .replace(/_/g, \"\\\\_\");\n}\n\nfunction displayUsername(value) {\n\n  return clean(value)\n    .replace(/\\/+$/, \"\")\n    .split(\"/\")\n    .pop();\n}\n\nfunction makeLink(url, label) {\n\n  const safe = safeUrl(url);\n\n  if (!safe) {\n    return escapeLatex(label);\n  }\n\n  return (\n    \"\\\\href{\" + safe + \"}{\" +\n    escapeLatex(label) + \"}\"\n  );\n}\n\nfunction buildContacts(personal) {\n\n  const firstRow = [];\n  const secondRow = [];\n\n  if (personal.phone) {\n\n    firstRow.push(\n      \"\\\\textbf{Tel :} \" +\n      escapeLatex(personal.phone)\n    );\n\n  }\n\n  if (personal.email) {\n\n    firstRow.push(\n      \"\\\\textbf{Email :} \" +\n      escapeLatex(personal.email)\n    );\n\n  }\n\n  if (personal.github) {\n\n    secondRow.push(\n      \"\\\\textbf{GitHub :} \" +\n      makeLink(\n        personal.github,\n        displayUsername(personal.github)\n      )\n    );\n\n  }\n\n  if (personal.linkedin) {\n\n    secondRow.push(\n      \"\\\\textbf{LinkedIn :} \" +\n      makeLink(\n        personal.linkedin,\n        displayUsername(personal.linkedin)\n      )\n    );\n\n  }\n\n  return [firstRow, secondRow]\n\n    .filter(row => row.length > 0)\n\n    .map(\n      row =>\n        \"{\\\\small \" +\n        row.join(\" \\\\hspace{8pt} \") +\n        \"}\"\n    )\n\n    .join(\"\\\\\\\\[1pt]\\n\");\n}\n\n// ========================================\n// 6. GENERATION DU HEADER\n// ========================================\n\nfunction buildHeader(\n  personal,\n  preferences,\n  title,\n  subtitle\n) {\n\n  const contacts = buildContacts(personal);\n\n  const content = [\n\n    \"{\\\\LARGE\\\\bfseries\\\\color{accent} \" +\n    escapeLatex(title) + \"}\",\n\n    subtitle\n      ? \"{\\\\normalsize \" + subtitle + \"}\"\n      : \"\",\n\n    \"{\\\\Large\\\\bfseries \" +\n    escapeLatex(personal.full_name) + \"}\",\n\n    contacts\n\n  ]\n    .filter(Boolean)\n    .join(\"\\\\\\\\[3pt]\\n\");\n\n  // CV sans photo\n\n  if (preferences.include_photo !== true) {\n\n    return (\n      \"\\\\noindent\\n\" +\n      content +\n      \"\\\\par\\\\vspace{1pt}\"\n    );\n\n  }\n\n  // CV avec photo\n\n  return String.raw`\n\\noindent\n\\begin{minipage}[c]{0.81\\textwidth}\n\n${content}\n\n\\end{minipage}%\n\\hfill%\n\\begin{minipage}[c]{0.17\\textwidth}\n    \\raggedleft\n\n    \\IfFileExists{me.png}{%\n        \\includegraphics[\n            width=2.5cm,\n            height=2.9cm,\n            keepaspectratio\n        ]{me.png}\n    }{}\n\n\\end{minipage}\n\n\\vspace{1pt}\n`;\n}\n\n// ========================================\n// 7. GENERATION DES COMPETENCES\n// ========================================\n\nfunction buildSkills(candidate, data) {\n\n  const groups = Object.entries(\n    candidate.skills || {}\n  )\n    .map(\n      ([label, skills]) => [\n        label,\n        stringArray(skills)\n      ]\n    )\n    .filter(\n      group => group[1].length > 0\n    );\n\n  const priority = stringArray(\n    data.cv.priority_skills\n  ).map(normalize);\n\n  function rank(skill) {\n\n    const index = priority.indexOf(\n      normalize(skill)\n    );\n\n    return index < 0 ? 999 : index;\n  }\n\n  function sortSkills(skills) {\n\n    return [...skills].sort(\n      (a, b) => rank(a) - rank(b)\n    );\n\n  }\n\n  const sortedGroups = [...groups].sort(\n\n    (a, b) =>\n\n      Math.min(...a[1].map(rank)) -\n\n      Math.min(...b[1].map(rank))\n\n  );\n\n  const skillsText = sortedGroups\n\n    .map(([label, skills]) => {\n\n      return (\n        \"\\\\textbf{\" +\n        escapeLatex(label) +\n        \" :} \" +\n        joinText(sortSkills(skills))\n      );\n\n    })\n\n    .join(\"\\\\\\\\[-1pt]\\n\");\n\n  const allSkills = groups.flatMap(\n    group => group[1]\n  );\n\n  const uniqueSkills = [\n    ...new Map(\n      allSkills.map(\n        skill => [normalize(skill), skill]\n      )\n    ).values()\n  ];\n\n  const relevantSkills = sortSkills(uniqueSkills)\n\n    .filter(skill => rank(skill) < 999)\n\n    .slice(0, 4);\n\n  const selectedSkills = relevantSkills.length\n\n    ? relevantSkills\n\n    : uniqueSkills.slice(0, 4);\n\n  const subtitle = joinText(\n    selectedSkills,\n    \" \\\\separator \"\n  );\n\n  return {\n    skillsText,\n    subtitle,\n    selectedSkills\n  };\n}\n\n// ========================================\n// 8. GENERATION DES EXPERIENCES\n// ========================================\n\nfunction buildExperiences(candidate) {\n\n  return toArray(candidate.experiences)\n\n    .filter(exp => exp && exp.company)\n\n    .map(exp => {\n\n      const dates = joinText(\n        [exp.start_date, exp.end_date],\n        \" -- \"\n      );\n\n      const company = joinText(\n        [exp.company, exp.location],\n        \" -- \"\n      );\n\n      const missions = stringArray(\n        exp.missions\n      );\n\n      let result =\n\n        \"\\\\entry{\" +\n\n        escapeLatex(exp.position) +\n\n        \"}{\" + dates +\n\n        \"}{\" + company + \"}\\n\";\n\n      if (missions.length) {\n\n        result +=\n\n          \"\\\\begin{itemize}\\n\" +\n\n          missions\n\n            .map(\n              mission =>\n                \"\\\\item \" +\n                escapeLatex(mission)\n            )\n\n            .join(\"\\n\") +\n\n          \"\\n\\\\end{itemize}\\n\";\n\n      }\n\n      return result;\n\n    })\n\n    .join(\"\\n\");\n}\n\n// ========================================\n// 9. GENERATION DES PROJETS\n// ========================================\n\nfunction buildProjects(candidate, data) {\n\n  const priorities = stringArray(\n    data.cv.priority_projects\n  ).map(normalize);\n\n  function projectRank(project) {\n\n    const index = priorities.indexOf(\n      normalize(project.name)\n    );\n\n    return index < 0 ? 999 : index;\n  }\n\n  return [...toArray(candidate.projects)]\n\n    .filter(\n      project => project && project.name\n    )\n\n    .sort(\n      (a, b) =>\n        projectRank(a) - projectRank(b)\n    )\n\n    .map(project => {\n\n      const title = joinText(\n        [project.name, project.title],\n        \" -- \"\n      );\n\n      const description = escapeLatex(\n        project.description\n      );\n\n      const stack = joinText(\n        stringArray(project.technologies),\n        \" \\\\separator \"\n      );\n\n      return (\n\n        \"\\\\project{\" + title + \"}\\n\" +\n\n        \"{\" + description + \"}\\n\" +\n\n        \"{\" + stack + \"}\\n\"\n\n      );\n\n    })\n\n    .join(\"\\n\");\n}\n\n// ========================================\n// 10. GENERATION DE LA FORMATION\n// ========================================\n\nfunction buildEducation(candidate) {\n\n  return toArray(candidate.education)\n\n    .filter(\n      education =>\n        education && education.institution\n    )\n\n    .map(education => {\n\n      const institution = joinText(\n        [\n          education.institution,\n          education.location\n        ],\n        \" -- \"\n      );\n\n      const dates = joinText(\n        [\n          education.start_date,\n          education.end_date\n        ],\n        \" -- \"\n      );\n\n      const degree = joinText(\n        [\n          education.degree,\n          education.specialization\n        ],\n        \" -- \"\n      );\n\n      return (\n\n        \"\\\\entry{\" + institution + \"}\\n\" +\n\n        \"{\" + dates + \"}\\n\" +\n\n        \"{\" + degree + \"}\\n\"\n\n      );\n\n    })\n\n    .join(\"\\n\");\n}\n\n// ========================================\n// 11. GENERATION DES CERTIFICATIONS\n// ========================================\n\nfunction buildCertifications(candidate) {\n\n  return toArray(candidate.certifications)\n\n    .filter(cert => cert && cert.name)\n\n    .map(cert => {\n\n      const title = joinText(\n        [cert.name, cert.issuer],\n        \" -- \"\n      );\n\n      const date = escapeLatex(\n        cert.date\n      );\n\n      return (\n\n        \"\\\\textbf{\" + title + \"}\" +\n\n        \"\\\\hfill\" +\n\n        \"{\\\\small\\\\color{muted}\" +\n\n        date +\n\n        \"}\\\\par\"\n\n      );\n\n    })\n\n    .join(\"\\n\");\n}\n\n// ========================================\n// 12. GENERATION DES LANGUES\n// ========================================\n\nfunction buildLanguages(candidate) {\n\n  return toArray(candidate.languages)\n\n    .filter(language => language && language.name)\n\n    .map(language => {\n\n      return (\n\n        \"\\\\textbf{\" +\n\n        escapeLatex(language.name) +\n\n        \" :} \" +\n\n        escapeLatex(language.level)\n\n      );\n\n    })\n\n    .join(\" \\\\separator \");\n}\n\n// ========================================\n// 13. GENERATION PRINCIPALE\n// ========================================\n\nreturn $input.all().map((item, index) => {\n\n  // Recuperer le profil configure\n\n  const configuration =\n\n    $(\"Candidate Configuration\")\n\n      .itemMatching(index)\n\n      .json;\n\n  const candidate = configuration.candidate;\n\n  if (!candidate || !candidate.personal_info) {\n\n    throw new Error(\n\n      \"Candidate Configuration introuvable\"\n\n    );\n\n  }\n\n  const personal = candidate.personal_info;\n\n  const preferences = candidate.preferences || {};\n\n  if (!clean(personal.full_name)) {\n\n    throw new Error(\n\n      \"Le nom du candidat est obligatoire\"\n\n    );\n\n  }\n\n  // Recuperer la sortie AI Agent\n\n  const data = extractAgentData(item.json);\n\n  if (!data.cv) {\n\n    throw new Error(\n\n      \"Donnees CV absentes du resultat AI Agent\"\n\n    );\n\n  }\n\n  // Titre dynamique\n\n  const title = limitText(\n\n    data.cv.title ||\n\n    personal.professional_title ||\n\n    \"Developpeur\",\n\n    70\n\n  );\n\n  // Resume dynamique\n\n  const configuredLimit = Number(\n    preferences.max_summary_length\n  );\n\n  const maxSummaryLength =\n\n    Number.isFinite(configuredLimit) &&\n\n    configuredLimit > 0\n\n      ? Math.min(configuredLimit, 420)\n\n      : 420;\n\n  const summary = limitText(\n\n    data.cv.professional_summary ||\n\n    candidate.professional_summary ||\n\n    \"\",\n\n    maxSummaryLength\n\n  );\n\n  // Generation des sections\n\n  const {\n\n    skillsText,\n\n    subtitle,\n\n    selectedSkills\n\n  } = buildSkills(candidate, data);\n\n  const header = buildHeader(\n\n    personal,\n\n    preferences,\n\n    title,\n\n    subtitle\n\n  );\n\n  const experiences = buildExperiences(\n    candidate\n  );\n\n  const projects = buildProjects(\n    candidate,\n    data\n  );\n\n  const education = buildEducation(\n    candidate\n  );\n\n  const certifications = buildCertifications(\n    candidate\n  );\n\n  const languages = buildLanguages(\n    candidate\n  );\n\n  // Variables du template LaTeX\n\n  const values = {\n\n    HEADER: header,\n\n    SUMMARY_SECTION: section(\n      \"Résumé professionnel\",\n      escapeLatex(summary)\n    ),\n\n    SKILLS_SECTION: section(\n      \"Compétences techniques\",\n      skillsText\n    ),\n\n    EXPERIENCE_SECTION: section(\n      \"Expérience professionnelle\",\n      experiences\n    ),\n\n    PROJECTS_SECTION: section(\n      \"Projets réalisés\",\n      projects\n    ),\n\n    EDUCATION_SECTION: section(\n      \"Formation\",\n      education\n    ),\n\n    CERTIFICATIONS_SECTION: section(\n      \"Certifications\",\n      certifications\n    ),\n\n    LANGUAGES_SECTION: section(\n      \"Langues\",\n      languages\n    )\n\n  };\n\n  // Compiler le template\n\n  const latex = template.replace(\n\n    /@@([A-Z_]+)@@/g,\n\n    (_, key) => values[key] ?? \"\"\n\n  );\n\n  // ======================================\n  // 14. VALIDATION DE LA CANDIDATURE\n  // ======================================\n\n  const warnings = [\n\n    ...stringArray(data.warnings)\n\n  ];\n\n  const recruiterEmail = clean(\n    data.recruiter_email\n  );\n\n  const candidateEmail = clean(\n    personal.email\n  );\n\n  // Verifier que l'adresse provient\n  // reellement du texte de l'offre.\n\n  const offerText = String(\n    configuration.chatInput ?? \"\"\n  );\n\n  const offerEmails = (\n\n    offerText.match(\n      /[A-Za-z0-9.!#$%&'*+/=?^_`{|}~-]+@[A-Za-z0-9-]+(?:\\.[A-Za-z0-9-]+)+/g\n    ) || []\n\n  ).map(email => email.toLowerCase());\n\n  const emailInOffer = offerEmails.includes(\n    recruiterEmail.toLowerCase()\n  );\n\n  const isSelfEmail =\n\n    recruiterEmail.toLowerCase() ===\n\n    candidateEmail.toLowerCase();\n\n  const emailValid =\n\n    isValidRecruiterEmail(recruiterEmail) &&\n\n    emailInOffer &&\n\n    !isSelfEmail;\n\n  if (!emailValid) {\n\n    warnings.push(\n\n      \"Adresse recruteur absente, fictive, personnelle ou non presente dans l'offre.\"\n\n    );\n\n  }\n\n  // ======================================\n  // 15. NOM DYNAMIQUE DU PDF\n  // ======================================\n\n  const candidateName =\n\n    safeFilename(personal.full_name) ||\n\n    \"Candidate\";\n\n  const companyName =\n\n    safeFilename(data.company) ||\n\n    \"Application\";\n\n  const pdfFilename =\n\n    candidateName +\n\n    \"_CV_\" +\n\n    companyName +\n\n    \".pdf\";\n\n  // ======================================\n  // 16. RETOUR JSON + BINARY\n  // ======================================\n\n  return {\n\n    json: {\n\n      ...data,\n\n      candidate_name: personal.full_name,\n\n      candidate_email: personal.email || \"\",\n\n      recruiter_email:\n\n        emailValid ? recruiterEmail : \"\",\n\n      cv: {\n\n        ...data.cv,\n\n        title,\n\n        professional_summary: summary,\n\n        priority_skills: selectedSkills\n\n      },\n\n      pdf_filename: pdfFilename,\n\n      email_valid: emailValid,\n\n      can_send: false,\n\n      requires_review: true,\n\n      follow_up_days:\n\n        preferences.follow_up_days || 7,\n\n      warnings: [...new Set(warnings)],\n\n      latex\n\n    },\n\n    binary: {\n\n      tex: {\n\n        data: Buffer.from(\n\n          latex,\n\n          \"utf8\"\n\n        ).toString(\"base64\"),\n\n        mimeType: \"application/x-tex\",\n\n        fileName: \"main.tex\",\n\n        fileExtension: \"tex\"\n\n      }\n\n    },\n\n    pairedItem: {\n\n      item: index\n\n    }\n\n  };\n\n});\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        800,
+        0
+      ],
+      "id": "c902d0c2-9428-41c4-973f-d1094fca025a",
+      "name": "Generate CV"
+    },
+    {
+      "parameters": {
+        "message": "=✅ Candidature envoyee avec succes !\n\n👤 Candidat : {{ $('Generate CV').first().json.candidate_name }}\n\n🏢 Entreprise : {{ $('Generate CV').first().json.company }}\n\n💼 Poste : {{ $('Generate CV').first().json.job_title }}\n\n📊 Matching : {{ $('Generate CV').first().json.matching_score }}%\n\n📧 Destinataire : {{ $('Generate CV').first().json.recruiter_email }}\n\n📎 CV : {{ $('Generate CV').first().json.pdf_filename }}\n\n📅 Date d'envoi : {{ $now.toFormat('dd/MM/yyyy HH:mm') }}\n\n✅ Email envoye avec le CV en piece jointe.\n\n✅ Candidature enregistree dans Google Sheets.\n\n🚀 Bonne chance pour votre candidature !\n\nJobPilot AI",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chat",
+      "typeVersion": 1.3,
+      "position": [
+        2304,
+        0
+      ],
+      "id": "e31531c6-f89f-4827-9879-1ccf1cbb2670",
+      "name": "Application Sent",
+      "webhookId": "134ac59f-3aeb-4b30-9b37-a0ee34f6d72c"
+    },
+    {
+      "parameters": {
+        "message": "={{ $('Human Approval').first().json.data?.approved !== true ? \"❌ Candidature annulee par l’utilisateur.\\n\\nAucun email n’a ete envoye.\" : \"⚠️ Envoi bloque : adresse email invalide ou absente.\\n\\nAucun email n’a ete envoye.\" }}",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chat",
+      "typeVersion": 1.3,
+      "position": [
+        1696,
+        280
+      ],
+      "id": "d1708a0e-ca5d-4278-b5bc-186eae003702",
+      "name": "Application Cancelled",
+      "webhookId": "d16010e0-8078-484c-95a8-43b1fe0c6e96"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When chat message received": {
+      "main": [
+        [
+          {
+            "node": "Candidate Configuration",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Groq Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Structured Output Parser": {
+      "ai_outputParser": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_outputParser",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent": {
+      "main": [
+        [
+          {
+            "node": "Generate CV",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request": {
+      "main": [
+        [
+          {
+            "node": "Human Approval",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send a message": {
+      "main": [
+        [
+          {
+            "node": "Append row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Candidate Configuration": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Human Approval": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [
+          {
+            "node": "Restore PDF",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Application Cancelled",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Restore PDF": {
+      "main": [
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Generate CV": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Append row in sheet": {
+      "main": [
+        [
+          {
+            "node": "Application Sent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "nodeGroups": [],
+  "tags": []
+}
